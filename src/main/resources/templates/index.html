@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comments Application</title>
+</head>
+<body>
+<div class="container">
+  <h1>Welcome to the comments application!</h1>
+
+  <!-- list of comments -->
+  <ul>
+    <li th:each="comment : ${comments}" th:text="${comment.content}">Sample comment content</li>
+  </ul>
+
+  <!-- form to add comments -->
+  <form th:action="@{/submitComment}" method="post">
+    <div>
+      <label for="content">New Comment</label>
+      <input type="text" id="content" name="content" required>
+    </div>
+    <div>
+      <label for="author">Your name</label>
+      <input type="text" id="author" name="author" required>
+    </div>
+    <button type="submit">Add Comment</button>
+  </form>
+</div>
+</body>
+</html>
