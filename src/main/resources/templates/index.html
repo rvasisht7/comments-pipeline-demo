@@ -10,8 +10,24 @@
 <div class="container">
   <h1>Welcome to the comments application!</h1>
 
+  <!-- v4: filter by author -->
+  <form class="filter-form" method="get" th:action="@{/}">
+    <label for="filterAuthor">Filter by author:</label>
+    <input type="text" id="filterAuthor" name="author" th:value="${author}" placeholder="e.g. Alice">
+    <button type="submit">Filter</button>
+    <a th:href="@{/}" class="clear-link">Show all</a>
+  </form>
+
+  <p class="summary">
+    Showing <strong th:text="${shownCount}">2</strong> of
+    <strong th:text="${totalCount}">5</strong> comments
+    <span th:if="${author != ''}">by <em th:text="${author}">Alice</em></span>
+  </p>
+
+  <p th:if="${shownCount == 0}" class="empty">No comments match that author.</p>
+
   <!-- comments table -->
-  <table>
+  <table th:if="${shownCount > 0}">
     <thead>
       <tr>
         <th>ID</th>

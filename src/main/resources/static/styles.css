@@ -93,3 +93,49 @@ button {
 button:hover {
   background-color: #15803d;
 }
+
+/* v4: filter bar and summary */
+.filter-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.filter-form label {
+  display: inline;
+  margin: 0;
+}
+
+.filter-form input {
+  width: auto;
+  flex: 1;
+  min-width: 180px;
+}
+
+.filter-form button {
+  background-color: #1d4ed8;
+}
+
+.filter-form button:hover {
+  background-color: #1e40af;
+}
+
+.clear-link {
+  color: #1d4ed8;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.summary {
+  margin-top: 18px;
+  color: #486581;
+}
+
+.empty {
+  padding: 14px;
+  background-color: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: 6px;
+}
