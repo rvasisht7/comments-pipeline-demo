@@ -4,12 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Comments Application</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
 </head>
 <body>
 <div class="container">
   <h1>Welcome to the comments application!</h1>
 
-  <!-- v1: structured comments table -->
+  <!-- comments table -->
   <table>
     <thead>
       <tr>
@@ -28,7 +29,8 @@
   </table>
 
   <!-- form to add comments -->
-  <form th:action="@{/submitComment}" method="post">
+  <h2>Add a comment</h2>
+  <form class="comment-form" th:action="@{/submitComment}" method="post">
     <div>
       <label for="content">New Comment</label>
       <input type="text" id="content" name="content" required>
