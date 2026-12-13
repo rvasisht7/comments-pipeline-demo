@@ -17,6 +17,7 @@
         <th>ID</th>
         <th>Author</th>
         <th>Comment</th>
+        <th>Submitted At</th>
       </tr>
     </thead>
     <tbody>
@@ -24,6 +25,7 @@
         <td th:text="${comment.id}">1</td>
         <td th:text="${comment.author}">Author</td>
         <td th:text="${comment.content}">Comment text</td>
+        <td th:text="${#temporals.format(comment.createdAt, 'yyyy-MM-dd HH:mm:ss')}">2026-01-01 12:00:00</td>
       </tr>
     </tbody>
   </table>

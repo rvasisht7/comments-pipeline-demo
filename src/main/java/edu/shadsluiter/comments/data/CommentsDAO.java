@@ -1,5 +1,6 @@
 package edu.shadsluiter.comments.data;
  
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -23,6 +24,11 @@ public class CommentsDAO {
         AppComment comment1 = new AppComment(1, "Alice", "This is a great day to talk about life."   );
         AppComment comment2 = new AppComment(2, "Bob", "I agree with Alice!" );
         AppComment comment3 = new AppComment(3, "Charlie", "I feel like coding today." );
+        // v3: give the seed comments a timestamp so the new column is never empty
+        LocalDateTime now = LocalDateTime.now();
+        comment1.setCreatedAt(now);
+        comment2.setCreatedAt(now);
+        comment3.setCreatedAt(now);
         comments.add(comment1);
         comments.add(comment2);
         comments.add(comment3);
@@ -32,11 +38,13 @@ public class CommentsDAO {
 
     public void addComment(AppComment comment) {
         comment.setId(nextId++);
+        comment.setCreatedAt(LocalDateTime.now());   // v3
         comments.add(comment);
     }
 
     public void addComment(String author, String content) {
         AppComment newComment = new AppComment(nextId++, author, content );
+        newComment.setCreatedAt(LocalDateTime.now());   // v3: record submission time
         comments.add(newComment);
     }
 
